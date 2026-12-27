@@ -1,0 +1,55 @@
+create database demo;
+use demo;
+
+create table student(
+student_id int(10) primary key,
+name varchar(30),
+phone_no varchar(15),
+city varchar(100),
+marks decimal(5,2));
+
+ insert into student values
+(001,'Aditya',1234567890,'Latur',90),
+(004,'Jash',1324567890,'Ahemdabad',80),
+(006,'Aashish',1324567809,'Nashik',90),
+(008,'Manas',1324567098,'Mumbai',85),
+(017,'Hitesh',1324795550,'Nashik',87);
+
+Query 1(TO DISPLAY TABLE CONTENT)
+
+select * from student ;
+
+Query 2 (TO DISPLAY AVERAGE MARKS FROM TABLE)
+select avg(marks) from student;
+
+create table department ( 
+dept_id int primary key,
+dept_name varchar(50)); 
+
+insert into department values 
+(1, 'aids'),
+(2, 'it'),
+(3, 'computer'),
+(4, 'e&tc'); 
+
+create table employee ( 
+emp_id int primary key,
+emp_name varchar(50),
+dept_id int );
+
+insert into employee values 
+(1, 'rushi', 1),
+(2, 'neha', 3),
+(3, 'sejal', 4),
+(4, 'atharv', 2); 
+
+Query 3( FOR INNER JOIN )
+select e.emp_id, e.emp_name, d.dept_name from employee e inner join department d on e.dept_id = d.dept_id; 
+
+Query 4(FOR LEFT JOIN)
+select e.emp_id, e.emp_name, d.dept_name from employee e left join department d
+on e.dept_id = d.dept_id;
+
+Query 5(FOR RIGHT JOIN)
+select e.emp_id, e.emp_name, d.dept_name from employee e right join department d on e.dept_id = d.dept_id; 
+
